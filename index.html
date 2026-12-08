@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Trắc nghiệm từ vựng</title>
-<meta name="claude:search" content="Trang luyện từ vựng tiếng Anh dạng trắc nghiệm: tải lên file Excel có cột từ tiếng Anh, phiên âm và nghĩa tiếng Việt, trang tự tạo câu hỏi bốn đáp án. Mỗi câu hiện một từ kèm phiên âm để chọn nghĩa đúng, hoặc chiều ngược lại hiện nghĩa tiếng Việt để chọn từ tiếng Anh, nghe phát âm từ bản ghi âm từ điển hoặc giọng đọc của trình duyệt, xem điểm và làm lại câu sai. Các file đã tải được lưu thành danh sách bài để bấm vào làm lại, kèm điểm lần gần nhất; có đăng ký, đăng nhập tài khoản bằng email để đồng bộ bài giữa điện thoại và máy tính. Giao diện như phiếu trả lời trắc nghiệm với ô tròn A B C D trên nền trắng và dải xanh coban. Vocabulary quiz, multiple choice, flashcard from spreadsheet.">
+<meta name="claude:search" content="Trang luyện từ vựng tiếng Anh dạng trắc nghiệm: tải lên file Excel có cột từ tiếng Anh, phiên âm và nghĩa tiếng Việt, trang tự tạo câu hỏi bốn đáp án. Mỗi câu hiện một từ kèm phiên âm để chọn nghĩa đúng, hoặc chiều ngược lại hiện nghĩa tiếng Việt để chọn từ tiếng Anh, nghe phát âm từ bản ghi âm từ điển hoặc giọng đọc của trình duyệt, chọn xong thì mọi đáp án hiện cả từ lẫn nghĩa, lưu từ vào Sổ từ để xem lại và học riêng, xem điểm và làm lại câu sai. Các file đã tải được lưu thành danh sách bài để bấm vào làm lại, kèm điểm lần gần nhất; có đăng ký, đăng nhập tài khoản bằng email để đồng bộ bài giữa điện thoại và máy tính. Giao diện như phiếu trả lời trắc nghiệm với ô tròn A B C D trên nền trắng và dải xanh coban. Vocabulary quiz, multiple choice, flashcard from spreadsheet.">
 <meta name="theme-color" content="#2347e0">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -70,6 +70,18 @@ main{padding:clamp(20px,3vw,40px) max(5vw,16px) 56px}
 .say{flex:none;width:44px;height:44px;border-radius:50%;border:1.5px solid var(--line);background:var(--card);color:var(--blue);display:grid;place-items:center;cursor:pointer}
 @media(hover:hover){.say:hover{background:var(--soft)}}
 .say.on{background:var(--blue);border-color:var(--blue);color:#fff}
+.mark{flex:none;margin-left:auto;min-height:44px;padding:0 14px 0 12px;border-radius:22px;border:1.5px solid var(--line);background:var(--card);color:var(--blue);display:inline-flex;align-items:center;gap:6px;font:inherit;font-size:14px;font-weight:600;cursor:pointer}
+.mark.on{background:var(--blue);border-color:var(--blue);color:var(--on)}
+.mark.on svg path{fill:currentColor}
+.mark:focus-visible{outline:3px solid color-mix(in srgb,var(--blue) 70%,#fff);outline-offset:2px}
+@media(hover:hover){.mark:not(.on):hover{background:var(--soft)}}
+.svl{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.svi{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:2px 10px;padding:10px 12px;border:1.5px solid var(--line);border-radius:12px;background:var(--card)}
+.svw{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px}
+.svw .ipa{color:var(--blue);font-size:14px}
+.svm{grid-column:1;font-size:15px;overflow-wrap:anywhere}
+.unsave{grid-column:2;grid-row:1/span 2;min-height:40px;min-width:48px;padding:0 10px;border-radius:10px;border:1px solid var(--line);background:none;color:var(--mut);font:inherit;font-size:13px;font-weight:600;cursor:pointer}
+@media(hover:hover){.unsave:hover{color:var(--bad);border-color:var(--bad)}}
 .wbtn{background:none;border:0;padding:2px 0;font:inherit;font-weight:600;color:inherit;cursor:pointer;text-align:left;display:inline-flex;gap:6px;align-items:center}
 .wbtn svg{flex:none;opacity:.5}
 @media(hover:hover){.wbtn:hover{color:var(--blue)}.wbtn:hover svg{opacity:1}}
@@ -99,7 +111,11 @@ button,label,select,summary{touch-action:manipulation;-webkit-tap-highlight-colo
 .opt.bad{border-color:var(--bad);background:var(--badbg)}
 .opt.bad .bub{background:var(--bad);border-color:var(--bad);color:var(--on);animation:stamp .25s ease-out}
 .opt.bad .tag{color:var(--bad)}
-.opt.dim{opacity:.5}
+.opt.dim{opacity:.85}
+.opt.dim .bub{opacity:.55}
+.rev{display:block;margin-top:5px;padding-top:5px;border-top:1px dashed var(--line);font-size:15px;color:var(--ink);overflow-wrap:anywhere}
+.rev b{font-weight:700}
+.rev .ipa{color:var(--blue);font-size:14px}
 @keyframes stamp{from{transform:scale(.55)}to{transform:scale(1)}}
 @media(prefers-reduced-motion:reduce){.opt .bub{animation:none!important}.opt{transition:none}}
 .foot{display:flex;flex-wrap:wrap;gap:12px 16px;align-items:center;justify-content:space-between;margin-top:20px}
@@ -221,16 +237,21 @@ main{padding:12px 12px calc(88px + env(safe-area-inset-bottom,0px))}
 #fb{font-size:15px}
 .acts .btn{flex:1 1 150px}
 .big{font-size:64px}
-main[data-view=quiz] aside,main:not([data-view=quiz]) .card,main[data-view=lib] .panel:not(#pLib),main[data-view=settings] #pLib,main[data-view=settings] #pWords,main[data-view=words] .panel:not(#pWords){display:none}
+main[data-view=quiz] aside,main:not([data-view=quiz]) .card,main[data-view=lib] .panel:not(#pLib),main[data-view=saved] .panel:not(#pSaved),main[data-view=settings] #pLib,main[data-view=settings] #pSaved,main[data-view=settings] #pWords,main[data-view=words] .panel:not(#pWords){display:none}
 .libwrap{max-height:none}
 aside{gap:12px}
 .panel{padding:16px}
 .list{max-height:none}
-.tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));position:fixed;left:0;right:0;bottom:0;z-index:5;background:var(--card);border-top:1px solid var(--line);padding:0 env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px)}
+.tabs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));position:fixed;left:0;right:0;bottom:0;z-index:5;background:var(--card);border-top:1px solid var(--line);padding:0 env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px)}
 .tabs button{min-height:64px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;background:none;border:0;color:var(--mut);font:inherit;font-size:12px;font-weight:600;cursor:pointer}
 .tabs button[aria-selected=true]{color:var(--blue)}
 .tabs button[aria-selected=true] svg{background:color-mix(in srgb,var(--blue) 14%,transparent);border-radius:12px}
 .tabs svg{width:48px;height:28px;padding:3px 12px}
+.tabs button{font-size:11.5px;white-space:nowrap}
+.tico{position:relative;display:block}
+.badge{position:absolute;top:-4px;right:2px;min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:var(--blue);color:var(--on);font-size:11px;font-weight:700;line-height:18px;text-align:center}
+.badge:empty{display:none}
+.mark{margin-left:auto;padding:0 12px}
 }
 </style>
 </head>
@@ -272,18 +293,19 @@ aside{gap:12px}
           <div class="wordrow">
             <h2 class="word" id="word" lang="en"></h2>
             <button class="say" id="say" type="button" aria-label="Nghe phát âm" title="Nghe phát âm"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor" stroke="none"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg></button>
+            <button class="mark" id="mark" type="button" aria-pressed="false" title="Lưu từ này vào Sổ từ (phím S)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18l-6-4.5L6 21z"/></svg><span id="markTx">Lưu từ</span></button>
           </div>
           <p class="qipa ipa" id="qipa" lang="en"></p>
           <p class="ask" id="ask"></p>
           <ol class="opts" id="opts"></ol>
           <div class="foot"><span id="fb" role="status"></span><button class="btn" id="next" type="button" disabled>Câu tiếp</button></div>
-          <p class="keys">Phím tắt: 1–4 hoặc A–D để chọn, Enter để sang câu tiếp, P để nghe phát âm.</p>
+          <p class="keys">Phím tắt: 1–4 hoặc A–D để chọn, Enter để sang câu tiếp, P để nghe phát âm, S để lưu từ.</p>
         </div>
         <div id="result" hidden>
           <p class="big" id="rscore"></p>
           <p class="pct" id="rpct"></p>
           <p class="rmsg" id="rmsg"></p>
-          <div class="acts"><button class="btn" id="retry" type="button">Làm lại các câu sai</button><button class="btn ghost" id="again" type="button">Làm đề mới</button></div>
+          <div class="acts"><button class="btn" id="retry" type="button">Làm lại các câu sai</button><button class="btn ghost" id="again" type="button">Làm đề mới</button><button class="btn ghost" id="saveWrong" type="button">Lưu các từ sai vào Sổ từ</button></div>
           <h3 id="wrongHead">Các từ cần ôn lại</h3>
           <ul class="wrongs" id="wrongs"></ul>
         </div>
@@ -295,6 +317,12 @@ aside{gap:12px}
           <p class="meta" id="syncInfo" hidden></p>
           <p class="meta" style="margin-top:-4px"><button class="linkbtn" id="libLogin" type="button" hidden>Đăng nhập để lưu bài vào tài khoản và dùng trên nhiều máy</button></p>
           <div class="libwrap"><ul class="lib" id="lib"></ul></div>
+        </div>
+        <div class="panel" id="pSaved">
+          <h2>Sổ từ</h2>
+          <p class="meta" id="svMeta"></p>
+          <div class="acts" style="margin-bottom:12px"><button class="btn" id="svLearn" type="button" hidden>Học các từ đã lưu</button></div>
+          <div class="libwrap"><ul class="svl" id="svList"></ul></div>
         </div>
         <div class="panel" id="pSet">
           <h2>Cài đặt đề</h2>
@@ -348,6 +376,7 @@ aside{gap:12px}
 <nav class="tabs" id="tabs" aria-label="Chuyển mục">
   <button type="button" data-v="quiz" aria-selected="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg>Làm bài</button>
   <button type="button" data-v="lib" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7z"/><path d="M12 11v4M10 13h4"/></svg>Bài đã lưu</button>
+  <button type="button" data-v="saved" aria-selected="false"><span class="tico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18l-6-4.5L6 21z"/></svg><b class="badge" id="svTab"></b></span>Sổ từ</button>
   <button type="button" data-v="settings" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg>Cài đặt</button>
   <button type="button" data-v="words" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3V4z"/><path d="M5 17a3 3 0 0 1 3-3h11M9 8h6"/></svg>Từ vựng</button>
 </nav>
@@ -407,10 +436,12 @@ const ASK={ipa:'Chọn nghĩa đúng của từ này.',mean:'Chọn nghĩa đún
 const DIRS=['ev','ve','mix'];
 const HEAD=/^(từ|từ vựng|tu vung|word|words|english|tiếng anh|vocabulary|vocab|phiên âm|phien am|pronunciation|ipa|nghĩa|nghia|meaning|vietnamese|tiếng việt)$/iu;
 const ICON='<svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M16.5 8.5a5 5 0 0 1 0 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
-let S={name:'Danh sách mẫu',sample:true,words:SAMPLE.slice(),mode:'ipa',dir:'ev',count:'all',shuffle:true,auto:false,autoSay:true,real:true,accent:'en-US',voice:'',rate:'0.9',listId:null};
+let S={name:'Danh sách mẫu',sample:true,words:SAMPLE.slice(),mode:'ipa',dir:'ev',count:'all',shuffle:true,auto:false,autoSay:true,real:true,accent:'en-US',voice:'',rate:'0.9',listId:null,extra:[]};
 let Q=null, book=null, timer=0;
 
-const saved=()=>({name:S.name,sample:S.sample,words:S.words,mode:S.mode,dir:S.dir,count:S.count,shuffle:S.shuffle,auto:S.auto,autoSay:S.autoSay,real:S.real,accent:S.accent,voice:S.voice,rate:S.rate,listId:S.listId});
+const saved=()=>({name:S.name,sample:S.sample,words:S.words,mode:S.mode,dir:S.dir,count:S.count,shuffle:S.shuffle,auto:S.auto,autoSay:S.autoSay,real:S.real,accent:S.accent,voice:S.voice,rate:S.rate,listId:S.listId,extra:S.extra});
+/* S.extra: từ chỉ dùng làm đáp án sai (không đem ra hỏi), dùng khi học Sổ từ có ít từ */
+const pool=()=>S.words.concat(S.extra||[]);
 
 /* ---------- bài đã lưu: mỗi file tải lên được giữ lại trên máy (và trong tài khoản nếu đã đăng nhập) ---------- */
 const LIB='tn-tuvung-lib-v1',UIDK='tn-tuvung-uid';
@@ -451,9 +482,43 @@ function libOpen(id){
   const x=lib.find(v=>v.id===id);if(!x)return;
   x.used=Date.now();touch(x);libSave();
   book=null;$('sheetRow').hidden=true;
-  S.words=x.words;S.name=x.name;S.sample=false;S.listId=x.id;
+  S.words=x.words;S.extra=[];S.name=x.name;S.sample=false;S.listId=x.id;
   store();renderSide();renderLib();setView('quiz');start();
   note(`Đang làm lại bài “${x.name}” (${x.words.length} từ).`,'ok');
+}
+/* ---------- Sổ từ: từ người học bấm lưu khi đang làm bài (từ, phiên âm, nghĩa) ---------- */
+const SVK='tn-tuvung-saved-v1';
+let nb={words:[],at:0,dirty:false};
+const svKey=()=>uid?SVK+':'+uid:SVK;
+function svLoad(){try{const d=JSON.parse(localStorage.getItem(svKey())||'null');nb=d&&Array.isArray(d.words)?{words:d.words,at:d.at||0,dirty:!!d.dirty}:{words:[],at:0,dirty:false}}catch(e){nb={words:[],at:0,dirty:false}}}
+function svSaveLocal(){try{localStorage.setItem(svKey(),JSON.stringify(nb));return true}catch(e){note('Không lưu được Sổ từ vào máy: bộ nhớ của trình duyệt đã đầy hoặc bị tắt.','err');return false}}
+function svSave(){nb.at=Date.now();nb.dirty=true;svSaveLocal();if(uid)queuePush();renderSaved()}
+const wkey=w=>[w.a,w.b,w.c].map(s=>String(s||'').toLowerCase().replace(/\s+/g,' ').trim()).join('\u0001');
+const isSaved=w=>!!w&&nb.words.some(x=>wkey(x)===wkey(w));
+function addSaved(w){if(isSaved(w))return false;nb.words.unshift({a:w.a,b:w.b||'',c:w.c||'',t:Date.now(),from:S.sample?'Danh sách mẫu':S.name});return true}
+function toggleSaved(w){if(isSaved(w))nb.words=nb.words.filter(x=>wkey(x)!==wkey(w));else addSaved(w);svSave()}
+function updateMark(){
+  const it=Q&&Q.items[Q.k],on=!!it&&isSaved(S.words[it.i]);
+  $('mark').classList.toggle('on',on);$('mark').setAttribute('aria-pressed',String(on));
+  $('markTx').textContent=on?'Đã lưu':'Lưu từ';
+}
+function renderSaved(){
+  const n=nb.words.length;
+  $('svMeta').textContent=n?`${n} từ đã lưu ${user?'trong tài khoản':'trên máy này'}, mới nhất ở trên. Bấm vào từ để nghe.`:'Chưa lưu từ nào. Khi làm bài, bấm nút “Lưu từ” cạnh từ đang hỏi để lưu lại cả cách đọc, phiên âm và nghĩa.';
+  $('svLearn').hidden=!n;
+  $('svList').innerHTML=nb.words.map((w,i)=>`<li class="svi"><span class="svw" lang="en"><button class="wbtn" type="button" data-w="${esc(w.a)}" title="Nghe phát âm">${esc(w.a)}${ICON}</button>${w.b?`<span class="ipa">${esc(w.b)}</span>`:''}</span><span class="svm">${esc(w.c)}</span><button class="unsave" type="button" data-i="${i}" aria-label="Bỏ ${esc(w.a)} khỏi Sổ từ">Bỏ</button></li>`).join('');
+  $('svTab').textContent=n?String(n):'';
+  updateMark();
+}
+/* học Sổ từ: hỏi các từ đã lưu; nếu ít từ thì mượn thêm từ ở các bài khác làm đáp án sai */
+function studySaved(){
+  if(!nb.words.length)return;
+  const words=nb.words.map(w=>({a:w.a,b:w.b,c:w.c})),have=new Set(words.map(wkey)),extra=[];
+  for(const w of lib.flatMap(x=>x.words).concat(SAMPLE)){if(extra.length>=200)break;const k=wkey(w);if(!have.has(k)){have.add(k);extra.push({a:w.a,b:w.b,c:w.c})}}
+  book=null;$('sheetRow').hidden=true;
+  S.words=words;S.extra=extra;S.name='Sổ từ';S.sample=false;S.listId='__saved__'; /* không phải một bài trong Bài đã lưu */
+  store();renderSide();renderLib();setView('quiz');start();
+  note(`Đang học ${words.length} từ trong Sổ từ.`,'ok');
 }
 function store(){try{localStorage.setItem(LS,JSON.stringify(saved()))}catch(e){}}
 function restore(){try{const d=JSON.parse(localStorage.getItem(LS)||'null');if(d&&Array.isArray(d.words)&&d.words.length>=4)Object.assign(S,d)}catch(e){}}
@@ -592,7 +657,7 @@ function useSheet(k){
   $('sheetRow').hidden=!multi;
   $('sheetSel').innerHTML=book.sheets.map((x,i)=>`<option value="${i}"${i===k?' selected':''}>${esc(x.name)} (${x.w.length} từ)</option>`).join('');
   if(s.w.length<4){note(`“${s.name}” chỉ có ${s.w.length} từ hợp lệ. Cần ít nhất 4 từ để tạo câu hỏi có 4 đáp án.`,'err');return}
-  S.words=s.w;S.name=book.file+(multi?' · '+s.name:'');S.sample=false;
+  S.words=s.w;S.extra=[];S.name=book.file+(multi?' · '+s.name:'');S.sample=false;
   libAdd(S.name,s.w);
   store();renderSide();setView('quiz');start();
   note(`Đã tải ${s.w.length} từ từ “${S.name}”`+(s.skip?`, bỏ qua ${s.skip} dòng thiếu phiên âm và nghĩa`:'')+'. Bài đã được lưu vào mục Bài đã lưu.','ok');
@@ -604,7 +669,7 @@ function useSheet(k){
    s = vị trí từ gốc của đáp án, để phần xem lại biết người học đã chọn từ nào */
 const norm=s=>String(s||'').toLowerCase().replace(/\s+/g,' ').trim();
 function makeOpts(i,d){
-  const W=S.words,w=W[i],A=norm(w.a),C=norm(w.c);
+  const W=pool(),w=W[i],A=norm(w.a),C=norm(w.c);
   /* bỏ từ trùng chữ hoặc trùng nghĩa với từ đang hỏi, để không có hai đáp án cùng đúng */
   const others=shuffle(W.map((x,j)=>j).filter(j=>j!==i&&W[j].c&&norm(W[j].a)!==A&&norm(W[j].c)!==C));
   const mk=j=>d==='ve'?{b:W[j].b,c:W[j].a,s:j}:{b:'',c:W[j].c,s:j};
@@ -726,7 +791,7 @@ function render(){
   $('opts').innerHTML=it.opts.map((o,j)=>{
     const c=!picked?'':o.ok?' ok':j===it.pick?' bad':' dim';
     const tag=!picked?'':o.ok?'Đáp án đúng':j===it.pick?'Bạn chọn':'';
-    return `<li><button class="opt${c}" type="button" data-j="${j}"${picked?' disabled':''}><span class="bub">${L[j]}</span><span class="txt"${ve?' lang="en"':''}>${ve&&o.c?`<span class="me">${esc(o.c)}</span>`:''}${o.b&&ipa?`<span class="pr">${esc(o.b)}</span>`:''}${!ve&&o.c?`<span class="me">${esc(o.c)}</span>`:''}</span>${tag?`<span class="tag">${tag}</span>`:''}</button></li>`;
+    return `<li><button class="opt${c}" type="button" data-j="${j}"${picked?' disabled':''}><span class="bub">${L[j]}</span><span class="txt"${ve?' lang="en"':''}>${ve&&o.c?`<span class="me">${esc(o.c)}</span>`:''}${o.b&&ipa?`<span class="pr">${esc(o.b)}</span>`:''}${!ve&&o.c?`<span class="me">${esc(o.c)}</span>`:''}${picked?reveal(o,ve):''}</span>${tag?`<span class="tag">${tag}</span>`:''}</button></li>`;
   }).join('');
   const fb=$('fb');
   if(!picked){fb.textContent='';fb.className=''}
@@ -734,6 +799,14 @@ function render(){
   else{fb.textContent='Chưa đúng. Đáp án đúng là '+L[it.opts.findIndex(o=>o.ok)]+'.';fb.className='n'}
   $('next').disabled=!picked;
   $('next').textContent=Q.k===n-1?'Xem kết quả':'Câu tiếp';
+  updateMark();
+}
+/* chọn xong: mỗi đáp án hiện phần còn lại của nó, để học luôn cả những đáp án sai.
+   Anh → Việt: nghĩa kèm từ tiếng Anh và phiên âm. Việt → Anh: từ tiếng Anh kèm nghĩa. */
+function reveal(o,ve){
+  const pw=o.s!=null?pool()[o.s]:null;if(!pw)return'';
+  return ve?`<span class="rev" lang="vi">${esc(pw.c)}</span>`
+    :`<span class="rev" lang="en"><b>${esc(pw.a)}</b>${pw.b?` <span class="ipa">${esc(pw.b)}</span>`:''}</span>`;
 }
 function showResult(good){
   $('play').hidden=true;$('result').hidden=false;
@@ -743,11 +816,12 @@ function showResult(good){
   $('rpct').textContent=`${pct}% câu trả lời đúng`;
   $('rmsg').textContent=pct===100?'Tuyệt vời, bạn trả lời đúng tất cả!':pct>=80?'Rất tốt! Ôn lại vài từ sai bên dưới.':pct>=50?'Khá ổn. Làm lại các câu sai để nhớ lâu hơn.':'Cần ôn thêm một chút. Hãy làm lại các câu sai.';
   $('wrongs').innerHTML=wrong.map(x=>{
-    const w=S.words[x.i],p=x.opts[x.pick],pw=p.s!=null?S.words[p.s]:null;
+    const w=S.words[x.i],p=x.opts[x.pick],pw=p.s!=null?pool()[p.s]:null;
     const you=pw?(x.d==='ve'?`<span lang="en">${esc(pw.a)}</span> · ${esc(pw.c)}`:esc(pw.c)):ans(p.b,p.c);
     return `<li><span lang="en"><button class="wbtn" type="button" data-w="${esc(w.a)}" title="Nghe phát âm">${esc(w.a)}${ICON}</button></span>${x.d==='ve'?`<span>Câu hỏi: ${esc(w.c)}</span>`:''}<span>Đáp án: ${ans(w.b,w.c)}</span><span class="you">Bạn chọn: ${you}</span></li>`;
   }).join('');
   $('wrongHead').hidden=!wrong.length;$('retry').hidden=!wrong.length;
+  $('saveWrong').hidden=!wrong.some(x=>!isSaved(S.words[x.i]));
   if(!Q.rec){
     Q.rec=true;
     const x=Q.full&&S.listId&&lib.find(v=>v.id===S.listId);
@@ -776,6 +850,20 @@ $('next').addEventListener('click',next);
 $('again').addEventListener('click',()=>start());
 $('new').addEventListener('click',()=>start());
 $('retry').addEventListener('click',()=>start(Q.items.filter(x=>!x.opts[x.pick].ok).map(x=>x.i)));
+$('mark').addEventListener('click',()=>{const it=Q&&Q.items[Q.k];if(it)toggleSaved(S.words[it.i])});
+$('saveWrong').addEventListener('click',()=>{
+  let n=0;for(const x of Q.items)if(x.pick>=0&&!x.opts[x.pick].ok&&addSaved(S.words[x.i]))n++;
+  if(n)svSave();
+  $('saveWrong').hidden=true;
+  note(n?`Đã lưu ${n} từ sai vào Sổ từ.`:'Các từ sai đã có trong Sổ từ.','ok');
+});
+$('svLearn').addEventListener('click',studySaved);
+$('svList').addEventListener('click',e=>{
+  const b=e.target.closest('.unsave');if(!b)return;
+  const w=nb.words[+b.dataset.i];if(!w)return;
+  nb.words.splice(+b.dataset.i,1);svSave();
+  note(`Đã bỏ “${w.a}” khỏi Sổ từ.`);
+});
 $('mode').addEventListener('change',e=>{S.mode=e.target.value;store();start()});
 $('dirs').addEventListener('change',e=>{if(!DIRS.includes(e.target.value))return;S.dir=e.target.value;store();start()});
 $('count').addEventListener('change',e=>{S.count=e.target.value;store();start()});
@@ -783,7 +871,7 @@ $('shuffle').addEventListener('change',e=>{S.shuffle=e.target.checked;store();st
 $('auto').addEventListener('change',e=>{S.auto=e.target.checked;store()});
 $('sheetSel').addEventListener('change',e=>useSheet(+e.target.value));
 $('file').addEventListener('change',e=>{loadFile(e.target.files[0]);e.target.value=''});
-$('useSample').addEventListener('click',()=>{S.words=SAMPLE.slice();S.name='Danh sách mẫu';S.sample=true;S.listId=null;renderLib();book=null;$('sheetRow').hidden=true;store();renderSide();start();note('Đang dùng danh sách mẫu.')});
+$('useSample').addEventListener('click',()=>{S.words=SAMPLE.slice();S.extra=[];S.name='Danh sách mẫu';S.sample=true;S.listId=null;renderLib();book=null;$('sheetRow').hidden=true;store();renderSide();start();note('Đang dùng danh sách mẫu.')});
 $('say').addEventListener('click',()=>speak(curWord()));
 $('test').addEventListener('click',()=>speak(curWord()||'hello'));
 $('autoSay').addEventListener('change',e=>{S.autoSay=e.target.checked;store()});
@@ -799,6 +887,7 @@ document.addEventListener('keydown',e=>{
   const k=e.key.toLowerCase(),j='1234'.indexOf(k)>=0?'1234'.indexOf(k):'abcd'.indexOf(k);
   if(j>=0&&k.length===1){choose(j);e.preventDefault()}
   else if(k==='p'){speak(curWord());e.preventDefault()}
+  else if(k==='s'){$('mark').click();e.preventDefault()}
   else if(e.key==='Enter'&&e.target.tagName!=='BUTTON'){next();e.preventDefault()}
 });
 let depth=0;
@@ -813,7 +902,7 @@ $('pasteGo').addEventListener('click',()=>{
   const{w,skip}=toWords(parseCSV($('pasteBox').value));
   if(w.length<4){note(`Danh sách vừa dán có ${w.length} từ hợp lệ. Cần ít nhất 4 dòng, mỗi dòng gồm từ, phiên âm và nghĩa.`,'err');return}
   book=null;$('sheetRow').hidden=true;
-  S.words=w;S.name='Danh sách dán lúc '+fmtD(Date.now());S.sample=false;
+  S.words=w;S.extra=[];S.name='Danh sách dán lúc '+fmtD(Date.now());S.sample=false;
   libAdd(S.name,w);
   store();renderSide();setView('quiz');start();
   note(`Đã nhận ${w.length} từ từ danh sách dán vào`+(skip?`, bỏ qua ${skip} dòng thiếu dữ liệu`:'')+'. Bài đã được lưu vào mục Bài đã lưu.','ok');
@@ -889,7 +978,7 @@ function syncText(){
   if(!user)return'';
   if(syncing)return'Đang đồng bộ với tài khoản…';
   if(syncErr)return syncErr===OFF?'Đang mất mạng. Thay đổi được giữ trên máy và sẽ tự đồng bộ khi có mạng lại.':'Chưa đồng bộ được: '+syncErr;
-  const n=lib.filter(x=>x.dirty).length+getDel().length;
+  const n=lib.filter(x=>x.dirty).length+getDel().length+(nb.dirty?1:0);
   if(n)return`Còn ${n} thay đổi chưa đồng bộ.`;
   return lastSync?'Đã đồng bộ với tài khoản lúc '+new Date(lastSync).toLocaleTimeString('vi-VN',{hour:'2-digit',minute:'2-digit'})+'.':'';
 }
@@ -908,8 +997,16 @@ function renderAcct(){
 }
 const toRow=x=>({id:x.id,user_id:user.id,name:x.name,words:x.words,added:new Date(x.added).toISOString(),used:new Date(x.used).toISOString(),plays:x.plays||0,last:x.last||null,best:x.best??null,updated_at:new Date().toISOString()});
 const fromRow=r=>({id:r.id,name:r.name,words:r.words,added:Date.parse(r.added),used:Date.parse(r.used),plays:r.plays||0,last:r.last||null,best:r.best??null,synced:true,dirty:false,rev:0});
+/* Sổ từ được lưu thành một dòng riêng trong cùng bảng, mã 'saved:<id tài khoản>'; bản nào sửa sau thì thắng */
+const svId=()=>'saved:'+user.id;
+function mergeSaved(row){
+  if(!row){if(nb.words.length&&!nb.dirty){nb.dirty=true;again=true}return}
+  const t=Date.parse(row.updated_at)||0;
+  if(nb.dirty){if(t>nb.at){/* máy khác sửa sau: gộp hai bên để không mất từ */const mine=nb.words;nb.words=(Array.isArray(row.words)?row.words:[]).slice();for(const w of mine)if(!isSaved(w))nb.words.unshift(w);nb.at=Date.now();again=true}return}
+  if(t>nb.at||!nb.words.length){nb={words:Array.isArray(row.words)?row.words:[],at:t,dirty:false}}
+}
 function mergeRemote(rows){
-  const remote=new Map(rows.filter(r=>Array.isArray(r.words)&&r.words.length>=4).map(r=>[r.id,fromRow(r)])),dels=new Set(getDel()),out=[];
+  const remote=new Map(rows.filter(r=>!String(r.id).startsWith('saved:')&&Array.isArray(r.words)&&r.words.length>=4).map(r=>[r.id,fromRow(r)])),dels=new Set(getDel()),out=[];
   for(const x of lib){
     const r=remote.get(x.id);
     if(r){remote.delete(x.id);out.push(x.dirty?x:r)}
@@ -937,11 +1034,17 @@ async function syncNow(full=true){
     if(dels.length){const{error}=await sb.from(TABLE).delete().in('id',dels);if(error)throw error;setDel(getDel().filter(id=>!dels.includes(id)))}
     const pend=lib.filter(x=>x.dirty).map(x=>({x,rev:x.rev}));
     if(pend.length){const{error}=await sb.from(TABLE).upsert(pend.map(p=>toRow(p.x)));if(error)throw error;for(const p of pend){p.x.synced=true;if(p.x.rev===p.rev)p.x.dirty=false}}
-    if(full){const{data,error}=await sb.from(TABLE).select('*');if(error)throw error;mergeRemote(data||[])}
+    if(nb.dirty){
+      const at=nb.at,ts=new Date(at).toISOString();
+      const{error}=await sb.from(TABLE).upsert([{id:svId(),user_id:user.id,name:'Sổ từ',words:nb.words,added:ts,used:ts,plays:0,last:null,best:null,updated_at:ts}]);
+      if(error)throw error;
+      if(nb.at===at)nb.dirty=false;
+    }
+    if(full){const{data,error}=await sb.from(TABLE).select('*');if(error)throw error;mergeSaved((data||[]).find(r=>r.id===svId()));mergeRemote(data||[])}
     lastSync=Date.now();
   }catch(e){syncErr=viErr(e)}
   finally{
-    syncing=false;libSaveLocal();renderLib();
+    syncing=false;libSaveLocal();svSaveLocal();renderLib();renderSaved();
     if(again&&!syncErr){again=false;queuePush()}
   }
 }
@@ -950,14 +1053,16 @@ async function setUser(u){
   user=u;
   if(fresh&&uid!==u.id){
     /* khách vừa đăng nhập: chuyển các bài đang có trên máy vào tài khoản */
-    const guest=uid?[]:lib.slice();
+    const guest=uid?[]:lib.slice(),guestSaved=uid?[]:nb.words.slice();
     uid=u.id;try{localStorage.setItem(UIDK,uid)}catch(e){}
-    libLoad();
-    let moved=0;
+    libLoad();svLoad();
+    let moved=0,movedW=0;
     for(const g of guest)if(!lib.some(x=>sigOf(x.words)===sigOf(g.words))){const x={...g,synced:false};touch(x);lib.push(x);moved++}
     if(guest.length)try{localStorage.removeItem(LIB)}catch(e){}
-    libSaveLocal();renderLib();renderSide();
-    if(moved)note(`Đã đưa ${moved} bài trên máy này vào tài khoản.`,'ok');
+    for(const w of guestSaved)if(!isSaved(w)){nb.words.push(w);movedW++}
+    if(guestSaved.length){try{localStorage.removeItem(SVK)}catch(e){}if(movedW){nb.at=Date.now();nb.dirty=true}}
+    libSaveLocal();svSaveLocal();renderLib();renderSaved();renderSide();
+    if(moved||movedW)note('Đã đưa '+[moved?moved+' bài':'',movedW?movedW+' từ trong Sổ từ':''].filter(Boolean).join(' và ')+' trên máy này vào tài khoản.','ok');
   }
   renderAcct();renderLib();
   if($('acct').open&&/^(in|up)$/.test($('acct').dataset.v))aView('me','Đăng nhập thành công.','ok');
@@ -967,10 +1072,10 @@ function signedOut(){
   const was=!!(user||uid);
   user=null;uid=null;try{localStorage.removeItem(UIDK)}catch(e){}
   /* bài của tài khoản vẫn giữ trên máy (kho riêng), chỉ ẩn đi; lần sau đăng nhập sẽ hiện lại */
-  libLoad();
-  S.words=SAMPLE.slice();S.name='Danh sách mẫu';S.sample=true;S.listId=null;store();
-  renderLib();renderSide();renderAcct();setView('quiz');start(null,true);
-  if(was)note('Đã đăng xuất. Bài đã lưu của tài khoản sẽ hiện lại khi bạn đăng nhập.');
+  libLoad();svLoad();
+  S.words=SAMPLE.slice();S.extra=[];S.name='Danh sách mẫu';S.sample=true;S.listId=null;store();
+  renderLib();renderSaved();renderSide();renderAcct();setView('quiz');start(null,true);
+  if(was)note('Đã đăng xuất. Bài đã lưu và Sổ từ của tài khoản sẽ hiện lại khi bạn đăng nhập.');
 }
 async function onAuth(ev,session){
   if(/access_token|type=recovery/.test(location.hash))history.replaceState(null,'',location.pathname+location.search);
@@ -1046,10 +1151,11 @@ function boot(d){
   if(!acctOn)uid=null;
   if(S.mode!=='ipa'&&S.mode!=='mean')S.mode='ipa'; /* kiểu đề cũ (đáp án có phiên âm) đã bỏ */
   if(!DIRS.includes(S.dir))S.dir='ev';
-  libLoad();
+  if(!Array.isArray(S.extra))S.extra=[];
+  libLoad();svLoad();
   /* danh sách đang dùng từ trước khi có mục Bài đã lưu: đưa vào luôn để không mất */
-  if(!S.sample&&!lib.some(x=>x.id===S.listId))libAdd(S.name,S.words);
-  renderLib();
+  if(!S.sample&&S.listId!=='__saved__'&&!lib.some(x=>x.id===S.listId))libAdd(S.name,S.words);
+  renderLib();renderSaved();
   renderSide();
   if(d&&d.q&&Array.isArray(d.q.items)&&d.q.items.length&&ASK[d.q.mode]){Q=d.q;render()}else start(null,true);
   if(S.sample)note('Đang dùng danh sách mẫu 8 từ. Tải file Excel của bạn lên để luyện danh sách riêng.');
