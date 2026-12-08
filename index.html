@@ -555,7 +555,14 @@ function dictAudio(word){
       if(!r.ok)return null;
       const list=(await r.json()).flatMap(e=>e.phonetics||[]).map(p=>p.audio).filter(Boolean).map(a=>a.startsWith('//')?'https:'+a:a);
       const pref=S.accent==='en-GB'?/-uk\.mp3$/i:/-us\.mp3$/i;
-      return list.find(a=>pref.test(a))||list[0]||null;
+      const url=list.find(a=>pref.test(a))||list[0];
+      if(!url)return null;
+      /* tải hẳn file ghi âm về trước: nếu máy chủ từ chối thì biết ngay và dùng giọng máy, không phải chờ lúc bấm */
+      const ctl2=new AbortController(),t2=setTimeout(()=>ctl2.abort(),5000);
+      const m=await fetch(url,{signal:ctl2.signal});
+      clearTimeout(t2);
+      if(!m.ok||!/audio|octet-stream/i.test(m.headers.get('content-type')||''))return null;
+      return{src:URL.createObjectURL(await m.blob()),accent:/-uk\.mp3$/i.test(url)?'Anh – Anh':/-us\.mp3$/i.test(url)?'Anh – Mỹ':'giọng tiếng Anh'};
     }catch(e){return null}
   })().then(u=>{known.set(ck,u);return u}));
   return cache.get(ck);
@@ -570,21 +577,19 @@ function tts(text){
   busy(true);speechSynthesis.speak(u);
   $('voiceInfo').textContent=v?'Vừa đọc bằng giọng máy: '+v.name+'.':(voices.length?'Vừa đọc bằng giọng máy mặc định.':'Máy chưa có giọng tiếng Anh, hãy thử Chrome hoặc Edge.');
 }
-async function speak(text){
+function speak(text){
   if(!text)return;
   if(audio){audio.pause();audio=null}
   if(TTS)speechSynthesis.cancel();
-  if(S.real){
-    /* dùng kết quả đã tải sẵn để phát ngay trong lúc chạm (iPhone chặn âm thanh phát trễ) */
-    const ck=dictKey(text),url=!ck?null:known.has(ck)?known.get(ck):await dictAudio(text);
-    if(url){
-      try{
-        const a=new Audio(url);audio=a;a.playbackRate=+S.rate<.8?.75:1;
-        a.onended=a.onerror=()=>busy(false);busy(true);await a.play();
-        $('voiceInfo').textContent='Vừa đọc bằng bản ghi âm người thật ('+(/-uk\.mp3$/i.test(url)?'Anh – Anh':/-us\.mp3$/i.test(url)?'Anh – Mỹ':'giọng tiếng Anh')+').';
-        return;
-      }catch(e){busy(false)}
-    }
+  /* chỉ dùng bản ghi âm đã tải sẵn, để tiếng phát ngay trong lúc chạm (iPhone chặn âm thanh phát trễ).
+     Chưa có thì đọc bằng giọng máy ngay và tải sẵn cho lần sau. */
+  const ck=S.real?dictKey(text):null,rec=ck?known.get(ck):null;
+  if(ck&&!known.has(ck))dictAudio(text);
+  if(rec){
+    const a=new Audio(rec.src);audio=a;a.playbackRate=+S.rate<.8?.75:1;
+    a.onended=()=>busy(false);busy(true);
+    a.play().then(()=>{$('voiceInfo').textContent='Vừa đọc bằng bản ghi âm người thật ('+rec.accent+').'}).catch(()=>{busy(false);audio=null;tts(text)});
+    return;
   }
   tts(text);
 }
