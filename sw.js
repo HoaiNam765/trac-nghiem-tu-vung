@@ -1,5 +1,5 @@
 /* Lưu trang để mở được khi không có mạng. Trang chính: lấy bản mới từ mạng trước, mất mạng thì dùng bản đã lưu. */
-const CACHE = 'tuvung-v2';
+const CACHE = 'tuvung-v3';
 const SHELL = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './apple-touch-icon.png'];
 
 self.addEventListener('install', e => {
@@ -33,8 +33,10 @@ self.addEventListener('fetch', e => {
     return;
   }
 
-  /* Phông chữ và dữ liệu từ điển: dùng bản đã lưu nếu có. File âm thanh .mp3 không lưu (trình duyệt tải theo từng đoạn). */
+  /* Phông chữ, thư viện tài khoản (đã ghi rõ phiên bản) và dữ liệu từ điển: dùng bản đã lưu nếu có.
+     File âm thanh .mp3 và các yêu cầu tới máy chủ tài khoản không lưu. */
   const cacheable = /^fonts\.(googleapis|gstatic)\.com$/.test(url.hostname) ||
+    (url.hostname === 'cdn.jsdelivr.net' && url.pathname.startsWith('/npm/@supabase/supabase-js@')) ||
     (url.hostname === 'api.dictionaryapi.dev' && url.pathname.startsWith('/api/'));
   if (!cacheable) return;
   e.respondWith(

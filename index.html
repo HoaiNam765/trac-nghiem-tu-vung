@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Trắc nghiệm từ vựng</title>
-<meta name="claude:search" content="Trang luyện từ vựng tiếng Anh dạng trắc nghiệm: tải lên file Excel có cột từ tiếng Anh, phiên âm và nghĩa tiếng Việt, trang tự tạo câu hỏi bốn đáp án. Mỗi câu hiện một từ, người học chọn phiên âm và nghĩa đúng, nghe phát âm từ bản ghi âm từ điển hoặc giọng đọc của trình duyệt, xem điểm và làm lại câu sai. Các file đã tải được lưu thành danh sách bài để bấm vào làm lại, kèm điểm lần gần nhất. Giao diện như phiếu trả lời trắc nghiệm với ô tròn A B C D trên nền trắng và dải xanh coban. Vocabulary quiz, multiple choice, flashcard from spreadsheet.">
+<meta name="claude:search" content="Trang luyện từ vựng tiếng Anh dạng trắc nghiệm: tải lên file Excel có cột từ tiếng Anh, phiên âm và nghĩa tiếng Việt, trang tự tạo câu hỏi bốn đáp án. Mỗi câu hiện một từ, người học chọn phiên âm và nghĩa đúng, nghe phát âm từ bản ghi âm từ điển hoặc giọng đọc của trình duyệt, xem điểm và làm lại câu sai. Các file đã tải được lưu thành danh sách bài để bấm vào làm lại, kèm điểm lần gần nhất; có đăng ký, đăng nhập tài khoản bằng email để đồng bộ bài giữa điện thoại và máy tính. Giao diện như phiếu trả lời trắc nghiệm với ô tròn A B C D trên nền trắng và dải xanh coban. Vocabulary quiz, multiple choice, flashcard from spreadsheet.">
 <meta name="theme-color" content="#2347e0">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -23,10 +23,11 @@
    COLOUR white paper, cobalt ballpoint blue band, green tick and red pen marks
    TYPE Be Vietnamese Pro for display and text, Noto Sans for phonetics
    LAYOUT laptop: blue band (title, file button, mini sheet of the expected columns), card left, settings and word list right; phone: band, card, settings */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0c1230);--ink:light-dark(#111936,#eaeeff);--mut:light-dark(#56608a,#a4addb);--band:light-dark(#2347e0,#17237a);--blue:light-dark(#2347e0,#8ea4ff);--line:light-dark(#d9e0f8,#2a3570);--soft:light-dark(#f2f5ff,#141c48);--card:light-dark(#ffffff,#10173b);--ok:light-dark(#0e8a44,#41d98a);--okbg:light-dark(#e7f7ee,#0f3326);--bad:light-dark(#d4262b,#ff7a7a);--badbg:light-dark(#fdeded,#3a1420)}
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0c1230);--ink:light-dark(#111936,#eaeeff);--mut:light-dark(#56608a,#a4addb);--band:light-dark(#2347e0,#17237a);--blue:light-dark(#2347e0,#8ea4ff);--line:light-dark(#d9e0f8,#2a3570);--soft:light-dark(#f2f5ff,#141c48);--card:light-dark(#ffffff,#10173b);--ok:light-dark(#0e8a44,#41d98a);--okbg:light-dark(#e7f7ee,#0f3326);--bad:light-dark(#d4262b,#ff7a7a);--badbg:light-dark(#fdeded,#3a1420);--on:light-dark(#ffffff,#0a1030)}
 :root[data-theme=light]{color-scheme:light}
 :root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
 html,body{margin:0}
 body{background:var(--bg);color:var(--ink);font:16px/1.55 "Be Vietnamese Pro","Segoe UI",system-ui,sans-serif;overflow-x:clip}
 .pr,.ipa{font-family:"Noto Sans","Segoe UI","Lucida Sans Unicode",sans-serif}
@@ -38,7 +39,7 @@ h1{font-size:clamp(32px,5vw,50px);line-height:1.05;letter-spacing:-.02em;margin:
 .filebar{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center}
 .src{color:#e3e9ff}
 .src b{color:#fff;font-weight:600;overflow-wrap:anywhere}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 18px;border-radius:12px;border:1.5px solid var(--blue);background:var(--blue);color:#fff;font:inherit;font-weight:600;cursor:pointer;text-decoration:none}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 18px;border-radius:12px;border:1.5px solid var(--blue);background:var(--blue);color:var(--on);font:inherit;font-weight:600;cursor:pointer;text-decoration:none}
 .btn.ghost{background:transparent;color:var(--blue)}
 .top .btn{background:#fff;color:#1d3cc4;border-color:#fff}
 .btn:focus-visible,.opt:focus-visible,.say:focus-visible,.seg label:has(input:focus-visible),select:focus-visible,input[type=checkbox]:focus-visible{outline:3px solid color-mix(in srgb,var(--blue) 70%,#fff);outline-offset:2px}
@@ -86,10 +87,10 @@ button,label,select,summary{touch-action:manipulation;-webkit-tap-highlight-colo
 .me{font-size:17px;font-weight:500;overflow-wrap:anywhere}
 .tag{flex:none;font-size:13px;font-weight:600;white-space:nowrap}
 .opt.ok{border-color:var(--ok);background:var(--okbg);opacity:1}
-.opt.ok .bub{background:var(--ok);border-color:var(--ok);color:#fff;animation:stamp .25s ease-out}
+.opt.ok .bub{background:var(--ok);border-color:var(--ok);color:var(--on);animation:stamp .25s ease-out}
 .opt.ok .tag{color:var(--ok)}
 .opt.bad{border-color:var(--bad);background:var(--badbg)}
-.opt.bad .bub{background:var(--bad);border-color:var(--bad);color:#fff;animation:stamp .25s ease-out}
+.opt.bad .bub{background:var(--bad);border-color:var(--bad);color:var(--on);animation:stamp .25s ease-out}
 .opt.bad .tag{color:var(--bad)}
 .opt.dim{opacity:.5}
 @keyframes stamp{from{transform:scale(.55)}to{transform:scale(1)}}
@@ -148,12 +149,44 @@ textarea{width:100%;font:inherit;font-size:16px;padding:10px 12px;border-radius:
 .hint{margin:8px 0 0;padding-left:20px;color:var(--mut);font-size:14px}
 .hint li+li{margin-top:4px}
 .tabs,.sm{display:none}
+.top .acct{background:transparent;color:#fff;border-color:rgba(255,255,255,.75);padding:0 14px}
+.acct svg{flex:none}
+.ini{width:26px;height:26px;border-radius:50%;background:#fff;color:#1d3cc4;display:grid;place-items:center;font-size:14px;font-weight:700;flex:none}
+.ini[hidden],.acct svg[hidden]{display:none}
+dialog{border:0;border-radius:18px;padding:24px;width:min(440px,calc(100% - 32px));max-height:calc(100% - 32px);overflow:auto;background:var(--card);color:var(--ink);box-shadow:0 20px 60px rgba(0,0,0,.3)}
+dialog::backdrop{background:rgba(8,14,40,.55)}
+dialog h2{font-size:24px;line-height:1.2;margin:0 48px 16px 0}
+.dx{position:absolute;top:8px;right:8px;margin:0}
+.xbtn{width:44px;height:44px;border-radius:50%;border:0;background:none;color:var(--mut);cursor:pointer;display:grid;place-items:center}
+.af,.seg2{display:none}
+#acct[data-v=in] .v-in,#acct[data-v=up] .v-up,#acct[data-v=forgot] .v-forgot,#acct[data-v=reset] .v-reset,#acct[data-v=me] .v-me{display:grid}
+.af{gap:12px}
+.af label{display:grid;gap:4px;font-size:14px;font-weight:500;color:var(--mut)}
+.af input{font:inherit;font-size:16px;color:var(--ink);min-height:46px;padding:0 12px;border-radius:12px;border:1.5px solid var(--line);background:var(--card)}
+.af input:focus-visible,.seg2 button:focus-visible,.xbtn:focus-visible{outline:3px solid color-mix(in srgb,var(--blue) 70%,#fff);outline-offset:2px}
+.af .linkbtn{justify-self:start}
+.af p{margin:0}
+.seg2{grid-template-columns:1fr 1fr;gap:4px;padding:4px;background:var(--soft);border-radius:12px;margin-bottom:16px}
+.seg2 button{min-height:40px;border:0;border-radius:9px;background:none;font:inherit;font-weight:600;color:var(--mut);cursor:pointer}
+#acct[data-v=in] .seg2 [data-go=in],#acct[data-v=up] .seg2 [data-go=up]{background:var(--card);color:var(--blue);box-shadow:0 1px 3px rgba(0,0,0,.15)}
+.amsg{margin:14px 0 0;font-size:14px;font-weight:500}
+.amsg:empty{display:none}
+.amsg.err{color:var(--bad)}
+.amsg.ok{color:var(--ok)}
+.who{display:grid;gap:2px}
+.who b{font-size:20px;overflow-wrap:anywhere}
+.who span{color:var(--mut);overflow-wrap:anywhere}
+.btn.danger{color:var(--bad);border-color:color-mix(in srgb,var(--bad) 55%,transparent)}
+#syncInfo{margin:-4px 0 10px}
 @media(max-width:900px){.grid{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:760px){.top .in{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:700px){
 .top{padding:calc(14px + env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) 12px max(16px,env(safe-area-inset-left,0px))}
-.top .in>div:first-child{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:2px 12px}
-h1{font-size:22px;margin:0;grid-column:1;grid-row:1}
+.top .in>div:first-child{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:2px 8px}
+h1{font-size:clamp(18px,5.2vw,22px);margin:0;grid-column:1;grid-row:1}
+.top .btn.acct{grid-column:2;width:42px;padding:0}
+.top label.btn{grid-column:3}
+dialog{width:100%;max-width:100%;margin:auto 0 0;border-radius:18px 18px 0 0;padding:20px 16px calc(20px + env(safe-area-inset-bottom,0px))}
 .lead,.sheet,.dnd,.lg{display:none}
 .sm{display:inline}
 .filebar{display:contents}
@@ -198,6 +231,7 @@ aside{gap:12px}
       <p class="lead">Tải lên file Excel: cột A là từ tiếng Anh, cột B là phiên âm, cột C là nghĩa. Mỗi từ thành một câu hỏi 4 đáp án, đáp án sai lấy từ các từ khác trong file.</p>
       <div class="filebar">
         <label class="btn" for="file"><span class="lg">Chọn file Excel</span><span class="sm">Tải file</span></label>
+        <button class="btn acct" id="acctBtn" type="button" hidden aria-label="Đăng nhập hoặc tạo tài khoản"><svg id="acctIco" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><span class="ini" id="acctIni" hidden></span><span class="lg" id="acctName">Đăng nhập</span></button>
         <input class="vh" type="file" id="file" accept=".xlsx,.xlsm,.xls,.ods,.csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.ms-excel,text/csv">
         <span class="src">Đang dùng: <b id="src">Danh sách mẫu</b> · <span id="cnt">8 từ</span><span class="dnd"><br>hoặc kéo thả file vào trang</span></span>
       </div>
@@ -241,6 +275,8 @@ aside{gap:12px}
         <div class="panel" id="pLib">
           <h2>Bài đã lưu</h2>
           <p class="meta" id="libMeta"></p>
+          <p class="meta" id="syncInfo" hidden></p>
+          <p class="meta" style="margin-top:-4px"><button class="linkbtn" id="libLogin" type="button" hidden>Đăng nhập để lưu bài vào tài khoản và dùng trên nhiều máy</button></p>
           <div class="libwrap"><ul class="lib" id="lib"></ul></div>
         </div>
         <div class="panel" id="pSet">
@@ -299,6 +335,41 @@ aside{gap:12px}
   <button type="button" data-v="settings" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg>Cài đặt</button>
   <button type="button" data-v="words" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3V4z"/><path d="M5 17a3 3 0 0 1 3-3h11M9 8h6"/></svg>Từ vựng</button>
 </nav>
+<dialog id="acct" data-v="in" aria-labelledby="acctTitle">
+  <form method="dialog" class="dx"><button class="xbtn" value="close" aria-label="Đóng"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></form>
+  <h2 id="acctTitle">Tài khoản</h2>
+  <div class="seg2 v-in v-up"><button type="button" data-go="in">Đăng nhập</button><button type="button" data-go="up">Tạo tài khoản</button></div>
+  <form class="af v-in" id="fIn">
+    <label>Email<input id="inEmail" type="email" autocomplete="email" required></label>
+    <label>Mật khẩu<input id="inPass" type="password" autocomplete="current-password" required></label>
+    <button class="btn" type="submit">Đăng nhập</button>
+    <button class="linkbtn" type="button" data-go="forgot">Quên mật khẩu?</button>
+  </form>
+  <form class="af v-up" id="fUp">
+    <label>Tên của bạn<input id="upName" autocomplete="name" maxlength="40" required></label>
+    <label>Email<input id="upEmail" type="email" autocomplete="email" required></label>
+    <label>Mật khẩu (ít nhất 6 ký tự)<input id="upPass" type="password" autocomplete="new-password" minlength="6" required></label>
+    <button class="btn" type="submit">Tạo tài khoản</button>
+  </form>
+  <form class="af v-forgot" id="fForgot">
+    <p class="meta">Nhập email đã đăng ký. Trang sẽ gửi đường link để bạn đặt mật khẩu mới.</p>
+    <label>Email<input id="fgEmail" type="email" autocomplete="email" required></label>
+    <button class="btn" type="submit">Gửi email đặt lại mật khẩu</button>
+    <button class="linkbtn" type="button" data-go="in">Quay lại đăng nhập</button>
+  </form>
+  <form class="af v-reset" id="fReset">
+    <p class="meta">Nhập mật khẩu mới cho tài khoản của bạn.</p>
+    <label>Mật khẩu mới (ít nhất 6 ký tự)<input id="rsPass" type="password" autocomplete="new-password" minlength="6" required></label>
+    <button class="btn" type="submit">Lưu mật khẩu mới</button>
+  </form>
+  <div class="af v-me">
+    <p class="who"><b id="meName"></b><span id="meEmail"></span></p>
+    <p class="meta" id="meSync"></p>
+    <p class="meta">Bài đã lưu và điểm được lưu vào tài khoản. Sang máy khác chỉ cần đăng nhập là thấy.</p>
+    <div class="acts"><button class="btn ghost" id="syncBtn" type="button">Đồng bộ ngay</button><button class="btn ghost danger" id="outBtn" type="button">Đăng xuất</button></div>
+  </div>
+  <p class="amsg" id="amsg" role="status"></p>
+</dialog>
 <div class="drop" id="drop">Thả file Excel vào đây</div>
 <script>
 {
@@ -324,11 +395,17 @@ let Q=null, book=null, timer=0;
 
 const saved=()=>({name:S.name,sample:S.sample,words:S.words,mode:S.mode,count:S.count,shuffle:S.shuffle,auto:S.auto,autoSay:S.autoSay,real:S.real,accent:S.accent,voice:S.voice,rate:S.rate,listId:S.listId});
 
-/* ---------- bài đã lưu: mỗi file tải lên được giữ lại trên máy ---------- */
-const LIB='tn-tuvung-lib-v1';
-let lib=[];
-function libLoad(){try{const d=JSON.parse(localStorage.getItem(LIB)||'[]');lib=Array.isArray(d)?d.filter(x=>x&&x.id&&Array.isArray(x.words)&&x.words.length>=4):[]}catch(e){lib=[]}}
-function libSave(){try{localStorage.setItem(LIB,JSON.stringify(lib));return true}catch(e){note('Không lưu được bài vào máy: bộ nhớ của trình duyệt đã đầy hoặc bị tắt.','err');return false}}
+/* ---------- bài đã lưu: mỗi file tải lên được giữ lại trên máy (và trong tài khoản nếu đã đăng nhập) ---------- */
+const LIB='tn-tuvung-lib-v1',UIDK='tn-tuvung-uid';
+let lib=[],uid=null,user=null;
+try{uid=localStorage.getItem(UIDK)||null}catch(e){}
+/* mỗi tài khoản có kho riêng trên máy; khách dùng kho chung */
+const libKey=()=>uid?LIB+':'+uid:LIB;
+function libLoad(){try{const d=JSON.parse(localStorage.getItem(libKey())||'[]');lib=Array.isArray(d)?d.filter(x=>x&&x.id&&Array.isArray(x.words)&&x.words.length>=4):[]}catch(e){lib=[]}}
+function libSaveLocal(){try{localStorage.setItem(libKey(),JSON.stringify(lib));return true}catch(e){note('Không lưu được bài vào máy: bộ nhớ của trình duyệt đã đầy hoặc bị tắt.','err');return false}}
+function libSave(){const ok=libSaveLocal();if(uid)queuePush();return ok}
+/* đánh dấu bài vừa đổi để gửi lên tài khoản */
+function touch(x){x.dirty=true;x.rev=(x.rev||0)+1}
 const sigOf=w=>w.map(x=>x.a+'\u0001'+x.b+'\u0001'+x.c).join('\u0002');
 const fmtD=t=>{const d=new Date(t);return d.toLocaleDateString('vi-VN',{day:'2-digit',month:'2-digit',year:'numeric'})+' '+d.toLocaleTimeString('vi-VN',{hour:'2-digit',minute:'2-digit'})};
 function libAdd(name,words){
@@ -337,13 +414,17 @@ function libAdd(name,words){
   if(e){e.name=name;e.used=now}
   else{
     e={id:'L'+now.toString(36)+Math.random().toString(36).slice(2,6),name,words,added:now,used:now,plays:0,last:null,best:null};
-    lib.unshift(e);lib.sort((a,b)=>b.used-a.used);if(lib.length>60)lib.length=60;
+    lib.unshift(e);lib.sort((a,b)=>b.used-a.used);
+    for(const x of lib.splice(200))if(x.synced)addDel(x.id);
   }
-  libSave();S.listId=e.id;renderLib();
+  touch(e);libSave();S.listId=e.id;renderLib();
 }
 function renderLib(){
   lib.sort((a,b)=>b.used-a.used);
-  $('libMeta').textContent=lib.length?`${lib.length} bài, lưu trên trình duyệt của máy này. Bấm vào một bài để làm lại.`:'Chưa có bài nào. Tải file Excel hoặc CSV lên, bài sẽ tự được lưu ở đây để làm lại sau.';
+  $('libMeta').textContent=user
+    ?(lib.length?`${lib.length} bài trong tài khoản của bạn. Bấm vào một bài để làm lại.`:'Tài khoản chưa có bài nào. Tải file Excel hoặc CSV lên, bài sẽ được lưu vào tài khoản.')
+    :(lib.length?`${lib.length} bài, lưu trên trình duyệt của máy này. Bấm vào một bài để làm lại.`:'Chưa có bài nào. Tải file Excel hoặc CSV lên, bài sẽ tự được lưu ở đây để làm lại sau.');
+  renderSyncInfo();
   $('lib').innerHTML=lib.map(e=>{
     const res=e.plays?`<span>Đã làm ${e.plays} lần · gần nhất <span class="sc">${e.last.good}/${e.last.n}</span> · cao nhất ${e.best}%</span>`:'<span>Chưa làm lần nào</span>';
     return `<li class="libi${e.id===S.listId?' cur':''}"><button class="libgo" type="button" data-id="${esc(e.id)}"><b>${esc(e.name)}</b><span>${e.words.length} từ · lưu lúc ${fmtD(e.added)}</span>${res}</button><button class="libdel" type="button" data-del="${esc(e.id)}" aria-label="Xoá bài ${esc(e.name)}">Xoá</button></li>`;
@@ -351,7 +432,7 @@ function renderLib(){
 }
 function libOpen(id){
   const x=lib.find(v=>v.id===id);if(!x)return;
-  x.used=Date.now();libSave();
+  x.used=Date.now();touch(x);libSave();
   book=null;$('sheetRow').hidden=true;
   S.words=x.words;S.name=x.name;S.sample=false;S.listId=x.id;
   store();renderSide();renderLib();setView('quiz');start();
@@ -645,7 +726,7 @@ function showResult(good){
   if(!Q.rec){
     Q.rec=true;
     const x=Q.full&&S.listId&&lib.find(v=>v.id===S.listId);
-    if(x){x.plays=(x.plays||0)+1;x.last={good,n,t:Date.now()};x.best=Math.max(x.best||0,pct);x.used=Date.now();libSave();renderLib()}
+    if(x){x.plays=(x.plays||0)+1;x.last={good,n,t:Date.now()};x.best=Math.max(x.best||0,pct);x.used=Date.now();touch(x);libSave();renderLib()}
   }
   ($('retry').hidden?$('again'):$('retry')).focus({preventScroll:true});
 }
@@ -685,7 +766,7 @@ $('rate').addEventListener('change',e=>{S.rate=e.target.value;store()});
 document.addEventListener('click',e=>{const b=e.target.closest('.wbtn');if(b)speak(b.dataset.w)});
 if(TTS){loadVoices();speechSynthesis.onvoiceschanged=loadVoices}
 document.addEventListener('keydown',e=>{
-  if(e.ctrlKey||e.metaKey||e.altKey||/^(INPUT|SELECT|TEXTAREA)$/.test(e.target.tagName))return;
+  if(e.ctrlKey||e.metaKey||e.altKey||/^(INPUT|SELECT|TEXTAREA)$/.test(e.target.tagName)||$('acct').open)return;
   if(!Q||Q.k>=Q.items.length)return;
   const k=e.key.toLowerCase(),j='1234'.indexOf(k)>=0?'1234'.indexOf(k):'abcd'.indexOf(k);
   if(j>=0&&k.length===1){choose(j);e.preventDefault()}
@@ -719,6 +800,7 @@ $('lib').addEventListener('click',e=>{
     return;
   }
   const id=del.dataset.del,x=lib.find(v=>v.id===id);
+  if(x&&x.synced)addDel(id);
   lib=lib.filter(v=>v.id!==id);libSave();
   if(S.listId===id){S.listId=null;store()}
   renderLib();
@@ -740,8 +822,200 @@ if(location.protocol==='https:'&&!inFrame){
   window.addEventListener('appinstalled',()=>{$('installBtn').hidden=true;$('appInfo').textContent='Đã cài xong. Mở “Từ vựng” trên màn hình chính để dùng.'});
 }
 
+/* ---------- tài khoản: đăng ký, đăng nhập, đồng bộ Bài đã lưu (Supabase) ---------- */
+/* Điền 2 giá trị của project Supabase. SB_KEY là khóa công khai (publishable / anon), KHÔNG dùng khóa secret / service_role. */
+const SB_URL='';
+const SB_KEY='';
+const SB_LIB='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js';
+const TABLE='word_lists',SITE=location.origin+location.pathname;
+const acctOn=!!(SB_URL&&SB_KEY)&&!inFrame&&/^https?:$/.test(location.protocol);
+let sb=null,sbFail=false,syncing=false,again=false,pushT=0,lastSync=0,syncErr='';
+const OFF='Không kết nối được máy chủ tài khoản. Kiểm tra mạng rồi thử lại.';
+const delKey=()=>'tn-tuvung-del:'+uid;
+function getDel(){if(!uid)return[];try{return JSON.parse(localStorage.getItem(delKey())||'[]')}catch(e){return[]}}
+function setDel(a){if(!uid)return;try{localStorage.setItem(delKey(),JSON.stringify([...new Set(a)]))}catch(e){}}
+function addDel(id){if(uid)setDel([...getDel(),id])}
+function queuePush(){if(!user)return;clearTimeout(pushT);pushT=setTimeout(()=>syncNow(false),800)}
+function viErr(e){
+  const m=String(e&&(e.message||e.error_description||e.msg)||e||'');
+  if(/invalid login credentials/i.test(m))return'Email hoặc mật khẩu không đúng.';
+  if(/already registered|already exists/i.test(m))return'Email này đã có tài khoản. Hãy đăng nhập.';
+  if(/email not confirmed/i.test(m))return'Email chưa được xác nhận. Mở thư xác nhận trong hộp thư (xem cả mục Spam) rồi đăng nhập lại.';
+  if(/at least 6|password.*(short|weak)|weak.*password/i.test(m))return'Mật khẩu quá yếu, cần ít nhất 6 ký tự.';
+  if(/rate limit|too many/i.test(m))return'Thao tác quá nhiều lần. Đợi vài phút rồi thử lại.';
+  if(/invalid.*email|unable to validate email/i.test(m))return'Email không hợp lệ.';
+  if(/signups? not allowed|signup.*disabled/i.test(m))return'Trang đang tạm khoá việc tạo tài khoản mới.';
+  if(/failed to fetch|network|load failed|fetch/i.test(m))return OFF;
+  if(/row-level security|permission denied|relation .* does not exist|schema cache/i.test(m))return'Máy chủ chưa được cài đặt đúng (thiếu bảng hoặc quyền). Báo cho người quản lý trang.';
+  return'Có lỗi: '+m;
+}
+function amsg(m,k){const e=$('amsg');e.textContent=m||'';e.className='amsg'+(k?' '+k:'')}
+function aView(v,m,k){$('acct').dataset.v=v;amsg(m,k);const f=$('acct').querySelector('.v-'+v+' input');if(f&&$('acct').open)setTimeout(()=>f.focus(),30)}
+function openAcct(v){
+  aView(v||(user?'me':'in'),sb?'':sbFail?OFF:'Đang tải phần tài khoản…');
+  renderAcct();
+  if(!$('acct').open)$('acct').showModal();
+  const f=$('acct').querySelector('.v-'+$('acct').dataset.v+' input');if(f)f.focus();
+}
+function syncText(){
+  if(!user)return'';
+  if(syncing)return'Đang đồng bộ với tài khoản…';
+  if(syncErr)return syncErr===OFF?'Đang mất mạng. Thay đổi được giữ trên máy và sẽ tự đồng bộ khi có mạng lại.':'Chưa đồng bộ được: '+syncErr;
+  const n=lib.filter(x=>x.dirty).length+getDel().length;
+  if(n)return`Còn ${n} thay đổi chưa đồng bộ.`;
+  return lastSync?'Đã đồng bộ với tài khoản lúc '+new Date(lastSync).toLocaleTimeString('vi-VN',{hour:'2-digit',minute:'2-digit'})+'.':'';
+}
+function renderSyncInfo(){const t=syncText();$('syncInfo').textContent=t;$('syncInfo').hidden=!t;$('meSync').textContent=t||'Đã đăng nhập.'}
+function renderAcct(){
+  if(!acctOn)return;
+  const name=user?(user.user_metadata?.name||user.email||''):'';
+  $('acctBtn').hidden=false;
+  $('acctName').textContent=user?name:'Đăng nhập';
+  $('acctIni').textContent=user?(name.trim()[0]||'?').toUpperCase():'';
+  $('acctIni').hidden=!user;$('acctIco').toggleAttribute('hidden',!!user);
+  $('acctBtn').setAttribute('aria-label',user?'Tài khoản: '+name:'Đăng nhập hoặc tạo tài khoản');
+  $('libLogin').hidden=!!user;
+  if(user){$('meName').textContent=user.user_metadata?.name||'Tài khoản của bạn';$('meEmail').textContent=user.email||''}
+  renderSyncInfo();
+}
+const toRow=x=>({id:x.id,user_id:user.id,name:x.name,words:x.words,added:new Date(x.added).toISOString(),used:new Date(x.used).toISOString(),plays:x.plays||0,last:x.last||null,best:x.best??null,updated_at:new Date().toISOString()});
+const fromRow=r=>({id:r.id,name:r.name,words:r.words,added:Date.parse(r.added),used:Date.parse(r.used),plays:r.plays||0,last:r.last||null,best:r.best??null,synced:true,dirty:false,rev:0});
+function mergeRemote(rows){
+  const remote=new Map(rows.filter(r=>Array.isArray(r.words)&&r.words.length>=4).map(r=>[r.id,fromRow(r)])),dels=new Set(getDel()),out=[];
+  for(const x of lib){
+    const r=remote.get(x.id);
+    if(r){remote.delete(x.id);out.push(x.dirty?x:r)}
+    else if(!(x.synced&&!x.dirty))out.push(x); /* bài đã đồng bộ mà máy chủ không còn: đã bị xoá ở máy khác */
+  }
+  for(const r of remote.values())if(!dels.has(r.id))out.push(r);
+  /* cùng một nội dung được tải lên ở hai máy: gộp thành một bài */
+  const seen=new Map();lib=[];
+  for(const x of out){
+    const s=sigOf(x.words),k=seen.get(s);
+    if(!k){seen.set(s,x);lib.push(x);continue}
+    k.plays=Math.max(k.plays||0,x.plays||0);k.best=Math.max(k.best||0,x.best||0)||null;
+    if(x.last&&(!k.last||x.last.t>k.last.t))k.last=x.last;
+    k.used=Math.max(k.used,x.used);touch(k);again=true;
+    if(S.listId===x.id){S.listId=k.id;store()}
+    if(x.synced)addDel(x.id);
+  }
+}
+async function syncNow(full=true){
+  if(!sb||!user)return;
+  if(syncing){again=true;return}
+  syncing=true;syncErr='';renderSyncInfo();
+  try{
+    const dels=getDel();
+    if(dels.length){const{error}=await sb.from(TABLE).delete().in('id',dels);if(error)throw error;setDel(getDel().filter(id=>!dels.includes(id)))}
+    const pend=lib.filter(x=>x.dirty).map(x=>({x,rev:x.rev}));
+    if(pend.length){const{error}=await sb.from(TABLE).upsert(pend.map(p=>toRow(p.x)));if(error)throw error;for(const p of pend){p.x.synced=true;if(p.x.rev===p.rev)p.x.dirty=false}}
+    if(full){const{data,error}=await sb.from(TABLE).select('*');if(error)throw error;mergeRemote(data||[])}
+    lastSync=Date.now();
+  }catch(e){syncErr=viErr(e)}
+  finally{
+    syncing=false;libSaveLocal();renderLib();
+    if(again&&!syncErr){again=false;queuePush()}
+  }
+}
+async function setUser(u){
+  const fresh=!user||user.id!==u.id;
+  user=u;
+  if(fresh&&uid!==u.id){
+    /* khách vừa đăng nhập: chuyển các bài đang có trên máy vào tài khoản */
+    const guest=uid?[]:lib.slice();
+    uid=u.id;try{localStorage.setItem(UIDK,uid)}catch(e){}
+    libLoad();
+    let moved=0;
+    for(const g of guest)if(!lib.some(x=>sigOf(x.words)===sigOf(g.words))){const x={...g,synced:false};touch(x);lib.push(x);moved++}
+    if(guest.length)try{localStorage.removeItem(LIB)}catch(e){}
+    libSaveLocal();renderLib();renderSide();
+    if(moved)note(`Đã đưa ${moved} bài trên máy này vào tài khoản.`,'ok');
+  }
+  renderAcct();renderLib();
+  if($('acct').open&&/^(in|up)$/.test($('acct').dataset.v))aView('me','Đăng nhập thành công.','ok');
+  syncNow();
+}
+function signedOut(){
+  const was=!!(user||uid);
+  user=null;uid=null;try{localStorage.removeItem(UIDK)}catch(e){}
+  /* bài của tài khoản vẫn giữ trên máy (kho riêng), chỉ ẩn đi; lần sau đăng nhập sẽ hiện lại */
+  libLoad();
+  S.words=SAMPLE.slice();S.name='Danh sách mẫu';S.sample=true;S.listId=null;store();
+  renderLib();renderSide();renderAcct();setView('quiz');start(null,true);
+  if(was)note('Đã đăng xuất. Bài đã lưu của tài khoản sẽ hiện lại khi bạn đăng nhập.');
+}
+async function onAuth(ev,session){
+  if(/access_token|type=recovery/.test(location.hash))history.replaceState(null,'',location.pathname+location.search);
+  const u=session?.user||null;
+  if(ev==='PASSWORD_RECOVERY'){if(u)await setUser(u);openAcct('reset');return}
+  if(ev==='SIGNED_OUT'||(ev==='INITIAL_SESSION'&&!u)){if(user||uid)signedOut();else renderAcct();return}
+  if(u&&(ev==='INITIAL_SESSION'||ev==='SIGNED_IN'||ev==='USER_UPDATED'))await setUser(u);
+}
+function initAuth(){
+  if(sb||!window.supabase)return;
+  try{sb=window.supabase.createClient(SB_URL,SB_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true,flowType:'implicit'}})}
+  catch(e){sbFail=true;return}
+  /* gọi tiếp API trong setTimeout, không gọi ngay trong callback (theo khuyến cáo của supabase-js) */
+  sb.auth.onAuthStateChange((ev,session)=>{setTimeout(()=>onAuth(ev,session),0)});
+  if($('acct').open&&$('amsg').textContent==='Đang tải phần tài khoản…')amsg('');
+}
+async function withBusy(form,fn){
+  const b=form.querySelector('[type=submit]');b.disabled=true;
+  try{await fn()}catch(e){amsg(viErr(e),'err')}finally{b.disabled=false}
+}
+if(acctOn){
+  renderAcct();
+  const h=new URLSearchParams(location.hash.slice(1));
+  if(h.get('error_description')){note('Đường link trong email không dùng được, có thể đã hết hạn hoặc đã dùng rồi. Hãy thử lại.','err');history.replaceState(null,'',location.pathname+location.search)}
+  const s=document.createElement('script');s.src=SB_LIB;s.async=true;
+  s.onload=initAuth;s.onerror=()=>{sbFail=true;if($('acct').open)amsg(OFF,'err')};
+  document.head.appendChild(s);
+  $('acctBtn').addEventListener('click',()=>openAcct());
+  $('libLogin').addEventListener('click',()=>openAcct('in'));
+  $('acct').addEventListener('click',e=>{
+    const g=e.target.closest('[data-go]');if(g){aView(g.dataset.go);return}
+    if(e.target===$('acct')){const r=$('acct').getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)$('acct').close()}
+  });
+  $('fIn').addEventListener('submit',e=>{e.preventDefault();if(!sb)return amsg(OFF,'err');withBusy(e.target,async()=>{
+    amsg('Đang đăng nhập…');
+    const{error}=await sb.auth.signInWithPassword({email:$('inEmail').value.trim(),password:$('inPass').value});
+    if(error)return amsg(viErr(error),'err');
+    $('inPass').value='';
+  })});
+  $('fUp').addEventListener('submit',e=>{e.preventDefault();if(!sb)return amsg(OFF,'err');withBusy(e.target,async()=>{
+    const email=$('upEmail').value.trim(),name=$('upName').value.trim();
+    amsg('Đang tạo tài khoản…');
+    const{data,error}=await sb.auth.signUp({email,password:$('upPass').value,options:{data:{name},emailRedirectTo:SITE}});
+    if(error)return amsg(viErr(error),'err');
+    $('upPass').value='';
+    if(data.session)return; /* đăng nhập luôn, onAuth lo phần còn lại */
+    if(data.user&&Array.isArray(data.user.identities)&&!data.user.identities.length)return amsg('Email này đã có tài khoản. Hãy đăng nhập.','err');
+    $('inEmail').value=email;
+    aView('in','Đã tạo tài khoản. Mở thư xác nhận trong hộp thư (xem cả mục Spam), bấm đường link trong thư, trang sẽ tự đăng nhập.','ok');
+  })});
+  $('fForgot').addEventListener('submit',e=>{e.preventDefault();if(!sb)return amsg(OFF,'err');withBusy(e.target,async()=>{
+    const{error}=await sb.auth.resetPasswordForEmail($('fgEmail').value.trim(),{redirectTo:SITE});
+    if(error)return amsg(viErr(error),'err');
+    amsg('Đã gửi email. Mở thư, bấm đường link để đặt mật khẩu mới.','ok');
+  })});
+  $('fReset').addEventListener('submit',e=>{e.preventDefault();if(!sb)return amsg(OFF,'err');withBusy(e.target,async()=>{
+    const{error}=await sb.auth.updateUser({password:$('rsPass').value});
+    if(error)return amsg(viErr(error),'err');
+    $('rsPass').value='';aView('me','Đã lưu mật khẩu mới.','ok');
+  })});
+  $('syncBtn').addEventListener('click',async()=>{await syncNow();amsg(syncErr?'Chưa đồng bộ được: '+syncErr:'Đã đồng bộ xong.',syncErr?'err':'ok')});
+  $('outBtn').addEventListener('click',async()=>{
+    if(sb){try{await sb.auth.signOut({scope:'local'})}catch(e){}}
+    if(user||uid)signedOut();
+    aView('in','Đã đăng xuất.','ok');
+  });
+  document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&user&&Date.now()-lastSync>30000)syncNow()});
+  window.addEventListener('online',()=>{if(user)syncNow()});
+}
+
 function boot(d){
   if(d&&d.s&&Array.isArray(d.s.words)&&d.s.words.length>=4)Object.assign(S,d.s);else restore();
+  if(!acctOn)uid=null;
   libLoad();
   /* danh sách đang dùng từ trước khi có mục Bài đã lưu: đưa vào luôn để không mất */
   if(!S.sample&&!lib.some(x=>x.id===S.listId))libAdd(S.name,S.words);
