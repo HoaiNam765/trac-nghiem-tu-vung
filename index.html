@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Trắc nghiệm từ vựng</title>
-<meta name="claude:search" content="Trang luyện từ vựng tiếng Anh dạng trắc nghiệm: tải lên file Excel có cột từ tiếng Anh, phiên âm và nghĩa tiếng Việt, trang tự tạo câu hỏi bốn đáp án. Mỗi câu hiện một từ, người học chọn phiên âm và nghĩa đúng, nghe phát âm từ bản ghi âm từ điển hoặc giọng đọc của trình duyệt, xem điểm và làm lại câu sai. Các file đã tải được lưu thành danh sách bài để bấm vào làm lại, kèm điểm lần gần nhất; có đăng ký, đăng nhập tài khoản bằng email để đồng bộ bài giữa điện thoại và máy tính. Giao diện như phiếu trả lời trắc nghiệm với ô tròn A B C D trên nền trắng và dải xanh coban. Vocabulary quiz, multiple choice, flashcard from spreadsheet.">
+<meta name="claude:search" content="Trang luyện từ vựng tiếng Anh dạng trắc nghiệm: tải lên file Excel có cột từ tiếng Anh, phiên âm và nghĩa tiếng Việt, trang tự tạo câu hỏi bốn đáp án. Mỗi câu hiện một từ kèm phiên âm, người học chọn nghĩa đúng, nghe phát âm từ bản ghi âm từ điển hoặc giọng đọc của trình duyệt, xem điểm và làm lại câu sai. Các file đã tải được lưu thành danh sách bài để bấm vào làm lại, kèm điểm lần gần nhất; có đăng ký, đăng nhập tài khoản bằng email để đồng bộ bài giữa điện thoại và máy tính. Giao diện như phiếu trả lời trắc nghiệm với ô tròn A B C D trên nền trắng và dải xanh coban. Vocabulary quiz, multiple choice, flashcard from spreadsheet.">
 <meta name="theme-color" content="#2347e0">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -75,6 +75,8 @@ main{padding:clamp(20px,3vw,40px) max(5vw,16px) 56px}
 @media(hover:hover){.wbtn:hover{color:var(--blue)}.wbtn:hover svg{opacity:1}}
 button,label,select,summary{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 .wrongs .wbtn{font-size:18px}
+.qipa{font-size:22px;color:var(--blue);margin:6px 0 0;overflow-wrap:anywhere}
+.qipa:empty{display:none}
 .ask{color:var(--mut);margin:8px 0 20px}
 .opts{list-style:none;margin:0;padding:0;display:grid;gap:10px}
 .opt{width:100%;display:flex;gap:14px;align-items:center;text-align:left;padding:12px 16px;min-height:66px;border:1.5px solid var(--line);border-radius:14px;background:var(--card);color:inherit;font:inherit;cursor:pointer;transition:border-color .15s,background-color .15s,opacity .15s}
@@ -200,6 +202,7 @@ main{padding:12px 12px calc(88px + env(safe-area-inset-bottom,0px))}
 .dot{width:12px;height:12px}
 .word{font-size:clamp(30px,10vw,46px)}
 .ask{margin:6px 0 14px;font-size:15px}
+.qipa{font-size:19px;margin-top:4px}
 .opt{min-height:62px;padding:10px 12px;gap:12px;border-radius:12px}
 .bub{width:34px;height:34px}
 .me{font-size:16px}
@@ -228,7 +231,7 @@ aside{gap:12px}
   <div class="in">
     <div>
       <h1>Trắc nghiệm từ vựng</h1>
-      <p class="lead">Tải lên file Excel: cột A là từ tiếng Anh, cột B là phiên âm, cột C là nghĩa. Mỗi từ thành một câu hỏi 4 đáp án, đáp án sai lấy từ các từ khác trong file.</p>
+      <p class="lead">Tải lên file Excel: cột A là từ tiếng Anh, cột B là phiên âm, cột C là nghĩa. Câu hỏi hiện từ kèm phiên âm, bạn chọn nghĩa đúng trong 4 đáp án lấy từ các từ khác trong file.</p>
       <div class="filebar">
         <label class="btn" for="file"><span class="lg">Chọn file Excel</span><span class="sm">Tải file</span></label>
         <button class="btn acct" id="acctBtn" type="button" hidden aria-label="Đăng nhập hoặc tạo tài khoản"><svg id="acctIco" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><span class="ini" id="acctIni" hidden></span><span class="lg" id="acctName">Đăng nhập</span></button>
@@ -257,6 +260,7 @@ aside{gap:12px}
             <h2 class="word" id="word" lang="en"></h2>
             <button class="say" id="say" type="button" aria-label="Nghe phát âm" title="Nghe phát âm"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor" stroke="none"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg></button>
           </div>
+          <p class="qipa ipa" id="qipa" lang="en"></p>
           <p class="ask" id="ask"></p>
           <ol class="opts" id="opts"></ol>
           <div class="foot"><span id="fb" role="status"></span><button class="btn" id="next" type="button" disabled>Câu tiếp</button></div>
@@ -282,10 +286,9 @@ aside{gap:12px}
         <div class="panel" id="pSet">
           <h2>Cài đặt đề</h2>
           <fieldset class="seg" id="mode">
-            <legend>Đáp án hiển thị</legend>
-            <label><input type="radio" name="mode" id="m-both" value="both" checked> Phiên âm + nghĩa</label>
-            <label><input type="radio" name="mode" id="m-mean" value="mean"> Chỉ nghĩa</label>
-            <label><input type="radio" name="mode" id="m-mix" value="mix"> Khó: trộn phiên âm và nghĩa</label>
+            <legend>Phiên âm (cột B)</legend>
+            <label><input type="radio" name="mode" id="m-ipa" value="ipa" checked> Hiện phiên âm cùng câu hỏi</label>
+            <label><input type="radio" name="mode" id="m-mean" value="mean"> Ẩn phiên âm (khó hơn)</label>
           </fieldset>
           <div class="row" id="sheetRow" hidden><label class="lab" for="sheetSel">Sheet trong file</label><select id="sheetSel"></select></div>
           <div class="row"><label class="lab" for="count">Số câu</label>
@@ -387,10 +390,10 @@ const SAMPLE=[
   {a:'obviously',b:'ˈäbvēəslē',c:'rõ ràng, hiển nhiên'},
   {a:'frequently',b:'ˈfrēkwəntlē',c:'thường xuyên'}
 ];
-const ASK={both:'Chọn phiên âm và nghĩa đúng của từ này.',mean:'Chọn nghĩa đúng của từ này.',mix:'Chọn đúng cả phiên âm lẫn nghĩa. Các đáp án sai được ghép chéo nên cần nhớ cả hai.'};
+const ASK={ipa:'Chọn nghĩa đúng của từ này.',mean:'Chọn nghĩa đúng của từ này. Phiên âm đang được ẩn, bấm loa để nghe.'};
 const HEAD=/^(từ|từ vựng|tu vung|word|words|english|tiếng anh|vocabulary|vocab|phiên âm|phien am|pronunciation|ipa|nghĩa|nghia|meaning|vietnamese|tiếng việt)$/iu;
 const ICON='<svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M16.5 8.5a5 5 0 0 1 0 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
-let S={name:'Danh sách mẫu',sample:true,words:SAMPLE.slice(),mode:'both',count:'all',shuffle:true,auto:false,autoSay:true,real:true,accent:'en-US',voice:'',rate:'0.9',listId:null};
+let S={name:'Danh sách mẫu',sample:true,words:SAMPLE.slice(),mode:'ipa',count:'all',shuffle:true,auto:false,autoSay:true,real:true,accent:'en-US',voice:'',rate:'0.9',listId:null};
 let Q=null, book=null, timer=0;
 
 const saved=()=>({name:S.name,sample:S.sample,words:S.words,mode:S.mode,count:S.count,shuffle:S.shuffle,auto:S.auto,autoSay:S.autoSay,real:S.real,accent:S.accent,voice:S.voice,rate:S.rate,listId:S.listId});
@@ -582,26 +585,22 @@ function useSheet(k){
 }
 
 /* ---------- tạo đề ---------- */
-const keyOf=o=>(o.b+'\u0001'+o.c).toLowerCase();
-function makeOpts(i,mode){
+/* đáp án chỉ là nghĩa (cột C); phiên âm (cột B) hiện cùng câu hỏi nên không làm lộ đáp án */
+const keyOf=o=>o.c.toLowerCase().replace(/\s+/g,' ').trim();
+function makeOpts(i){
   const W=S.words,w=W[i],A=w.a.toLowerCase();
-  const others=shuffle(W.filter((x,j)=>j!==i&&x.a.toLowerCase()!==A));
-  const view=(b,c)=>mode==='mean'?{b:'',c}:{b,c};
-  const out=[{...view(w.b,w.c),ok:true}],used=new Set([keyOf(out[0])]);
-  const add=(b,c)=>{const v=view(b,c),k=keyOf(v);if(out.length<4&&(v.b||v.c)&&!used.has(k)){used.add(k);out.push({...v,ok:false})}};
-  if(mode==='mix'){
-    if(others[0])add(w.b,others[0].c);
-    if(others[1])add(others[1].b,w.c);
-    for(const x of others)add(x.b,x.c);
-    for(const x of others)for(const y of others)add(x.b,y.c);
-  }else for(const x of others)add(x.b,x.c);
+  const others=shuffle(W.filter((x,j)=>j!==i&&x.c&&x.a.toLowerCase()!==A));
+  const out=[{b:'',c:w.c,ok:true}],used=new Set([keyOf(out[0])]);
+  for(const x of others){if(out.length>=4)break;const k=keyOf(x);if(!used.has(k)){used.add(k);out.push({b:'',c:x.c,ok:false})}}
   return shuffle(out);
 }
 function start(only,quiet){
-  let idx=only||S.words.map((_,i)=>i);
+  /* từ không có nghĩa thì không hỏi được */
+  let idx=(only||S.words.map((_,i)=>i)).filter(i=>S.words[i]&&S.words[i].c);
+  if(!idx.length){note('Danh sách này không có nghĩa ở cột C nên chưa tạo được câu hỏi.','err');return}
   if(S.shuffle)idx=shuffle(idx.slice());
   if(!only&&S.count!=='all')idx=idx.slice(0,+S.count);
-  Q={mode:S.mode,k:0,full:!only,items:idx.map(i=>({i,opts:makeOpts(i,S.mode),pick:-1}))};
+  Q={mode:S.mode,k:0,full:!only,items:idx.map(i=>({i,opts:makeOpts(i),pick:-1}))};
   render();
   if(!quiet&&S.autoSay)speak(curWord());
 }
@@ -700,7 +699,8 @@ function render(){
   const it=Q.items[Q.k],w=S.words[it.i],picked=it.pick>=0;
   $('qnum').textContent=`Câu ${Q.k+1}/${n}`;
   $('word').textContent=w.a;
-  $('ask').textContent=ASK[Q.mode];
+  $('qipa').textContent=Q.mode==='ipa'?w.b:'';
+  $('ask').textContent=ASK[Q.mode]||ASK.ipa;
   if(S.real){dictAudio(w.a);const nx=Q.items[Q.k+1];if(nx)dictAudio(S.words[nx.i].a)}
   $('opts').innerHTML=it.opts.map((o,j)=>{
     const c=!picked?'':o.ok?' ok':j===it.pick?' bad':' dim';
@@ -1016,12 +1016,13 @@ if(acctOn){
 function boot(d){
   if(d&&d.s&&Array.isArray(d.s.words)&&d.s.words.length>=4)Object.assign(S,d.s);else restore();
   if(!acctOn)uid=null;
+  if(!ASK[S.mode])S.mode='ipa'; /* kiểu đề cũ (đáp án có phiên âm) đã bỏ */
   libLoad();
   /* danh sách đang dùng từ trước khi có mục Bài đã lưu: đưa vào luôn để không mất */
   if(!S.sample&&!lib.some(x=>x.id===S.listId))libAdd(S.name,S.words);
   renderLib();
   renderSide();
-  if(d&&d.q&&Array.isArray(d.q.items)&&d.q.items.length){Q=d.q;render()}else start(null,true);
+  if(d&&d.q&&Array.isArray(d.q.items)&&d.q.items.length&&ASK[d.q.mode]){Q=d.q;render()}else start(null,true);
   if(S.sample)note('Đang dùng danh sách mẫu 8 từ. Tải file Excel của bạn lên để luyện danh sách riêng.');
 }
 try{window.claude?.hot?.snapshot?.(()=>({s:saved(),q:Q}))}catch(e){}
