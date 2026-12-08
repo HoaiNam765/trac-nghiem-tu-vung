@@ -1,5 +1,5 @@
 /* Lưu trang để mở được khi không có mạng. Trang chính: lấy bản mới từ mạng trước, mất mạng thì dùng bản đã lưu. */
-const CACHE = 'tuvung-v1';
+const CACHE = 'tuvung-v2';
 const SHELL = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './apple-touch-icon.png'];
 
 self.addEventListener('install', e => {
@@ -21,8 +21,9 @@ self.addEventListener('fetch', e => {
   const url = new URL(req.url);
 
   if (url.origin === location.origin) {
+    /* cache: 'no-cache' = luôn hỏi lại máy chủ, nên bản mới hiện ngay thay vì chờ bộ nhớ đệm 10 phút của GitHub Pages */
     e.respondWith(
-      fetch(req)
+      fetch(req, { cache: 'no-cache' })
         .then(res => {
           if (res.ok) { const copy = res.clone(); caches.open(CACHE).then(c => c.put(req, copy)); }
           return res;
