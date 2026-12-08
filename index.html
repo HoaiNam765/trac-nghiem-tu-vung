@@ -824,8 +824,8 @@ if(location.protocol==='https:'&&!inFrame){
 
 /* ---------- tài khoản: đăng ký, đăng nhập, đồng bộ Bài đã lưu (Supabase) ---------- */
 /* Điền 2 giá trị của project Supabase. SB_KEY là khóa công khai (publishable / anon), KHÔNG dùng khóa secret / service_role. */
-const SB_URL='';
-const SB_KEY='';
+const SB_URL='https://koirmdyjoxjvxwjbtdfd.supabase.co';
+const SB_KEY='sb_publishable_e9v0ZdmjTfntlqGDgHefJQ_EAphb5Ok';
 const SB_LIB='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js';
 const TABLE='word_lists',SITE=location.origin+location.pathname;
 const acctOn=!!(SB_URL&&SB_KEY)&&!inFrame&&/^https?:$/.test(location.protocol);
